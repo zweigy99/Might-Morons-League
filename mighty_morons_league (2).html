@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mighty Morons — Year 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --surface: #12151f;
+    --surface2: #1a1e2e;
+    --border: #ffffff0f;
+    --border-bright: #ffffff1a;
+    --gold: #f0b429;
+    --gold-dim: #f0b42930;
+    --text: #e8eaf0;
+    --text-dim: #6b7280;
+    --text-mid: #9ca3af;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, #f0b42912 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, #1a56a015 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border-bright);
+    background: #0a0c12ee;
+    backdrop-filter: blur(14px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1280px; margin: 0 auto;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--gold); text-decoration: none; }
+  .logo span { color: var(--text-dim); font-size: 13px; letter-spacing: 1px; font-family: 'DM Mono', monospace; margin-left: 10px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a {
+    color: var(--text-mid); text-decoration: none;
+    padding: 7px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.3px;
+    transition: all .2s; cursor: pointer;
+  }
+  nav a:hover { background: var(--surface2); color: var(--text); }
+  nav a.active { background: var(--gold-dim); color: var(--gold); }
+
+  /* HERO */
+  .hero { padding: 52px 0 40px; text-align: center; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 80px); letter-spacing: 3px; line-height: 0.95; margin-bottom: 14px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub { color: var(--text-mid); font-size: 15px; max-width: 500px; margin: 0 auto 32px; }
+  .hero-stats { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; }
+  .hero-stat .val { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--gold); letter-spacing: 2px; line-height: 1; }
+  .hero-stat .lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-top: 3px; }
+
+  /* SECTION */
+  .section { padding: 40px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+  .section-head h2 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; }
+  .pill { background: var(--gold-dim); color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+
+  /* SPORT TAGS */
+  .sport-tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; margin-right: 7px; }
+  .sport-nfl    { background: #d4291a22; color: #f87171; }
+  .sport-nba    { background: #c9570c22; color: #fb923c; }
+  .sport-mlb    { background: #1a56a022; color: #60a5fa; }
+  .sport-nhl    { background: #b8c8d822; color: #c8d8e8; }
+  .sport-ncaaf  { background: #c47c0f22; color: #fbbf24; }
+  .sport-ncaab  { background: #7c3aed22; color: #c084fc; }
+  .sport-pga    { background: #1a6b3a22; color: #4ade80; }
+  .sport-tennis { background: #0891b222; color: #38bdf8; }
+  .sport-ucl    { background: #1a3fa022; color: #93c5fd; }
+  .sport-wc     { background: #b91c1c22; color: #fca5a5; }
+  .sport-olympics { background: #0369a122; color: #7dd3fc; }
+
+  /* TEAM CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+  .team-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color .2s, transform .2s; }
+  .team-card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+  .team-card-header { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; }
+  .team-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1.5px; line-height: 1.1; }
+  .team-owners { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
+  .team-rank-badge { font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: var(--text-dim); letter-spacing: 1px; }
+  .team-pts { text-align: right; }
+  .team-pts .pts-val { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--gold); letter-spacing: 1px; line-height: 1; }
+  .team-pts .pts-lbl { font-size: 9px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; }
+  .team-card-body { padding: 10px 18px; }
+  .roster-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .roster-row:last-child { border-bottom: none; }
+  .roster-team { flex: 1; color: var(--text); }
+  .roster-price { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); margin-left: 8px; flex-shrink: 0; }
+  .team-card-footer { padding: 9px 18px; background: var(--surface2); border-top: 1px solid var(--border); display: flex; gap: 18px; }
+  .budget-item { font-size: 11px; color: var(--text-dim); }
+  .budget-item span { color: var(--text-mid); font-weight: 500; }
+
+  /* STANDINGS */
+  .standings-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; }
+  .standings-table { width: 100%; border-collapse: collapse; }
+  .standings-table th { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  .standings-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .standings-table tr:last-child td { border-bottom: none; }
+  .standings-table tr:hover td { background: var(--surface2); }
+  .rk { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text-dim); }
+  .rk-1 { color: #f0b429; } .rk-2 { color: #c0c0c0; } .rk-3 { color: #cd7f32; }
+  .pts-cell { font-family: 'DM Mono', monospace; font-weight: 600; color: var(--gold); }
+  .sport-minis { display: flex; gap: 3px; flex-wrap: wrap; }
+
+  /* POINTS BREAKDOWN */
+  .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .sport-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .sport-card-header { padding: 13px 16px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .sport-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1.5px; }
+  .sport-card-count { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; }
+  .sport-card-body { padding: 8px 16px; }
+  .breakdown-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-team { color: var(--text); font-weight: 500; }
+  .breakdown-owner { font-size: 10px; color: var(--text-dim); }
+  .breakdown-pts { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--gold); }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab { background: var(--surface); border: 1px solid var(--border); color: var(--text-mid); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all .2s; }
+  .tab:hover { color: var(--text); border-color: var(--border-bright); }
+  .tab.active { background: var(--gold); color: #0a0c12; border-color: var(--gold); font-weight: 700; }
+
+  /* DRAFT TABLE */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .draft-table { width: 100%; border-collapse: collapse; }
+  .draft-table th { font-size: 10px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .draft-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .draft-table tr:last-child td { border-bottom: none; }
+  .draft-table tr:hover td { background: var(--surface2); }
+  .price-tag { font-family: 'DM Mono', monospace; font-size: 12px; background: var(--gold-dim); color: var(--gold); padding: 2px 8px; border-radius: 4px; }
+
+  /* TRANSACTIONS */
+  .tx-table { width: 100%; border-collapse: collapse; }
+  .tx-table th { font-size: 10px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .tx-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .tx-table tr:last-child td { border-bottom: none; }
+  .tx-table tr:hover td { background: var(--surface2); }
+  .added { color: #4ade80; font-size: 10px; font-weight: 600; }
+  .dropped { color: #f87171; font-size: 10px; font-weight: 600; }
+
+  /* RULES */
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .rules-grid { grid-template-columns: 1fr; } }
+  .rules-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 22px; }
+  .rules-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .rules-wide { grid-column: 1 / -1; }
+  .rules-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rules-table th { font-size: 10px; color: var(--text-dim); letter-spacing: 1.2px; text-transform: uppercase; text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+  .rules-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  .rules-table tr:last-child td { border-bottom: none; }
+  .pts { font-family: 'DM Mono', monospace; color: var(--gold); }
+  .draft-blocks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .draft-blocks { grid-template-columns: 1fr; } }
+  .draft-block { background: var(--surface2); border-radius: var(--radius); padding: 12px 14px; border: 1px solid var(--border); }
+  .draft-block h4 { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px; color: var(--gold); margin-bottom: 8px; }
+  .draft-block li { font-size: 12px; color: var(--text-mid); list-style: none; padding: 3px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+  .draft-block li:last-child { border-bottom: none; }
+  .draft-block li em { color: var(--text-dim); font-style: normal; font-size: 11px; }
+
+  /* FINANCES */
+  .finance-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .finance-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; text-align: center; }
+  .finance-card .val { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--gold); letter-spacing: 2px; }
+  .finance-card .lbl { font-size: 10px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* PAGE NAV */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* UPLOAD */
+  .upload-banner { background: var(--surface); border: 1px dashed var(--border-bright); border-radius: var(--radius-lg); padding: 22px 28px; display: flex; align-items: center; gap: 18px; margin-bottom: 28px; flex-wrap: wrap; }
+  .upload-btn { margin-left: auto; background: var(--gold); color: #0a0c12; border: none; border-radius: 6px; padding: 9px 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; transition: opacity .2s; font-family: 'DM Sans', sans-serif; }
+  .upload-btn:hover { opacity: 0.85; }
+  #file-input { display: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp .45s ease both; }
+  .fade-up-2 { animation: fadeUp .45s .08s ease both; }
+
+  footer { border-top: 1px solid var(--border); padding: 22px; text-align: center; color: var(--text-dim); font-size: 11px; letter-spacing: 0.5px; margin-top: 40px; }
+
+  @media (max-width: 620px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .header-inner { flex-direction: column; }
+    nav a { padding: 6px 10px; font-size: 12px; }
+    .hero h1 { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <a class="logo" href="#">MIGHTY MORONS</a>
+      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);letter-spacing:1.5px">YEAR 3</span>
+    </div>
+    <nav>
+      <a class="active" onclick="showPage('rosters',this)">Rosters</a>
+      <a onclick="showPage('standings',this)">Standings</a>
+      <a onclick="showPage('points',this)">Points</a>
+      <a onclick="showPage('draft',this)">Draft</a>
+      <a onclick="showPage('transactions',this)">Transactions</a>
+      <a onclick="showPage('finances',this)">Finances</a>
+      <a onclick="showPage('rules',this)">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero fade-up">
+    <div class="hero-eyebrow">2025–2026 Season · Year 3</div>
+    <h1>MIGHTY<br><em>MORONS</em></h1>
+    <p class="hero-sub">12-team auction league · 9 sports · $150 draft budget · $3,820 total pot</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">12</div><div class="lbl">Teams</div></div>
+      <div class="hero-stat"><div class="val">9</div><div class="lbl">Sports</div></div>
+      <div class="hero-stat"><div class="val">$150</div><div class="lbl">Budget</div></div>
+      <div class="hero-stat"><div class="val">$3,820</div><div class="lbl">Total Pot</div></div>
+      <div class="hero-stat"><div class="val">14</div><div class="lbl">Transactions</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROSTERS ══ -->
+<div id="page-rosters" class="page active wrap section fade-up-2">
+  <div class="upload-banner">
+    <div style="font-size:28px">📊</div>
+    <div>
+      <div style="font-weight:600;margin-bottom:3px">Update League Data</div>
+      <div style="font-size:12px;color:var(--text-dim)">Upload your .ods or .xlsx file to refresh all data.</div>
+    </div>
+    <button class="upload-btn" onclick="document.getElementById('file-input').click()">Upload File</button>
+    <input type="file" id="file-input" accept=".xlsx,.xls,.ods,.csv" onchange="handleUpload(this)">
+  </div>
+  <div class="section-head"><h2>Team Rosters</h2><span class="pill">12 Teams</span></div>
+  <div class="card-grid" id="roster-grid"></div>
+</div>
+
+<!-- ══ STANDINGS ══ -->
+<div id="page-standings" class="page wrap section">
+  <div class="section-head"><h2>Standings</h2><span class="pill">Current</span></div>
+  <div class="standings-wrap">
+    <table class="standings-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Team</th>
+          <th>Owners</th>
+          <th>Pts</th>
+          <th>Spent</th>
+          <th>Remaining</th>
+        </tr>
+      </thead>
+      <tbody id="standings-body"></tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-dim);font-style:italic">* Points currently reflect completed sports only. NHL, NBA, MLB, PGA, Tennis, Olympics, World Cup, and NCAA Basketball still in progress.</p>
+</div>
+
+<!-- ══ POINTS ══ -->
+<div id="page-points" class="page wrap section">
+  <div class="section-head"><h2>Points Breakdown</h2><span class="pill">By Sport</span></div>
+  <div class="breakdown-grid" id="breakdown-grid"></div>
+</div>
+
+<!-- ══ DRAFT ══ -->
+<div id="page-draft" class="page wrap section">
+  <div class="section-head"><h2>Draft Results</h2><span class="pill">Auction History</span></div>
+  <div class="tabs" id="draft-tabs"></div>
+  <div class="card">
+    <table class="draft-table">
+      <thead><tr><th>#</th><th>Sports Team / Player</th><th>Sport</th><th>Fantasy Owner</th><th>Price Paid</th></tr></thead>
+      <tbody id="draft-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ TRANSACTIONS ══ -->
+<div id="page-transactions" class="page wrap section">
+  <div class="section-head"><h2>Transactions</h2><span class="pill">14 Moves · $420</span></div>
+  <div class="card">
+    <table class="tx-table">
+      <thead><tr><th>#</th><th>Team</th><th>League</th><th>Added</th><th>Dropped</th><th>Date</th><th>Cost</th></tr></thead>
+      <tbody id="tx-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ FINANCES ══ -->
+<div id="page-finances" class="page wrap section">
+  <div class="section-head"><h2>Finances</h2><span class="pill">Year 3</span></div>
+  <div class="finance-grid">
+    <div class="finance-card"><div class="val">$3,820</div><div class="lbl">Total Pot</div></div>
+    <div class="finance-card"><div class="val">$1,936</div><div class="lbl">1st Place (55%)</div></div>
+    <div class="finance-card"><div class="val">$1,056</div><div class="lbl">2nd Place (30%)</div></div>
+    <div class="finance-card"><div class="val">$528</div><div class="lbl">3rd Place (15%)</div></div>
+    <div class="finance-card"><div class="val">$300</div><div class="lbl">4th (Money Back)</div></div>
+    <div class="finance-card" style="border-color:#f8717140"><div class="val" style="color:#f87171">🍺</div><div class="lbl">Last Place Buys Keg</div></div>
+  </div>
+  <div class="section-head" style="margin-top:12px"><h2>Team Members</h2><span class="pill">All Paid</span></div>
+  <div class="card">
+    <table class="standings-table">
+      <thead><tr><th>#</th><th>Team Name</th><th>Member 1</th><th>Member 2</th><th>Entry Fee</th><th>Transactions</th></tr></thead>
+      <tbody id="finance-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ RULES ══ -->
+<div id="page-rules" class="page wrap section">
+  <div class="section-head"><h2>Rules & Scoring</h2><span class="pill">Official</span></div>
+  <div class="rules-grid">
+    <div class="rules-card rules-wide">
+      <h3>Draft Structure — $150 Auction Budget Per Team</h3>
+      <div class="draft-blocks">
+        <div class="draft-block">
+          <h4>Draft 1</h4>
+          <ul>
+            <li>NFL <em>2 Teams Each</em></li>
+            <li>Champions League <em>1 Team Each</em></li>
+            <li>NCAA Football <em>1 Team Each</em></li>
+            <li>NHL <em>2 Teams Each</em></li>
+            <li>NBA <em>2 Teams Each</em></li>
+            <li>Tennis <em>2 Players Each</em></li>
+          </ul>
+        </div>
+        <div class="draft-block">
+          <h4>Draft 2</h4>
+          <ul>
+            <li>PGA Golf <em>2 Golfers Each</em></li>
+            <li>Olympics <em>1 Country Each</em></li>
+          </ul>
+        </div>
+        <div class="draft-block">
+          <h4>Draft 3</h4>
+          <ul>
+            <li>NCAA Basketball <em>2 Teams Each</em></li>
+            <li>MLB <em>2 Teams Each</em></li>
+            <li>World Cup <em>1 Team Each</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-card">
+      <h3>Rank Basis By Sport</h3>
+      <table class="rules-table">
+        <thead><tr><th>Sport</th><th>Scoring Basis</th></tr></thead>
+        <tbody>
+          <tr><td>NFL / NBA / MLB / NHL</td><td>Relative — Playoff Finish / Season Win%</td></tr>
+          <tr><td>NCAA Football</td><td>Absolute — CFP Playoff + Rankings</td></tr>
+          <tr><td>Champions League</td><td>Absolute — Knockout Round Finish</td></tr>
+          <tr><td>World Cup</td><td>Absolute — Knockout Round Finish</td></tr>
+          <tr><td>Olympics</td><td>Absolute — Weighted Medals (Gold ×2)</td></tr>
+          <tr><td>NCAA Basketball</td><td>Absolute — March Madness</td></tr>
+          <tr><td>PGA / Tennis</td><td>Relative — Season points across key events</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>Drop / Pick Up Deadlines</h3>
+      <table class="rules-table">
+        <thead><tr><th>Sport</th><th>Deadline</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>NFL</td><td>Week 9</td><td class="pts">$30</td></tr>
+          <tr><td>NBA</td><td>March 1</td><td class="pts">$30</td></tr>
+          <tr><td>MLB</td><td>July 15</td><td class="pts">$30</td></tr>
+          <tr><td>NHL</td><td>Feb 15</td><td class="pts">$30</td></tr>
+          <tr><td>Champions League</td><td>October 22</td><td class="pts">$30</td></tr>
+          <tr><td>NCAA Football</td><td>November 15</td><td class="pts">$30</td></tr>
+          <tr><td>World Cup</td><td>June 11</td><td class="pts">$30</td></tr>
+          <tr><td>Tennis</td><td>Wimbledon / U.S. Open</td><td class="pts">$30</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>NFL / NBA / MLB / NHL / UCL Points</h3>
+      <table class="rules-table">
+        <thead><tr><th>Rank</th><th>Pts</th><th>Rank</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td class="pts">45</td><td>9th</td><td class="pts">9</td></tr>
+          <tr><td>2nd</td><td class="pts">35</td><td>10th</td><td class="pts">8</td></tr>
+          <tr><td>3rd</td><td class="pts">30</td><td>11th</td><td class="pts">7</td></tr>
+          <tr><td>4th</td><td class="pts">24</td><td>12th</td><td class="pts">6</td></tr>
+          <tr><td>5th</td><td class="pts">20</td><td>13th</td><td class="pts">5</td></tr>
+          <tr><td>6th</td><td class="pts">15</td><td>14th–15th</td><td class="pts">5</td></tr>
+          <tr><td>7th</td><td class="pts">12</td><td>16th</td><td class="pts">4</td></tr>
+          <tr><td>8th</td><td class="pts">10</td><td>17th+</td><td class="pts">0–3</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:10px;color:var(--text-dim);margin-top:8px">NBA Cup Winner: +5 bonus points</p>
+    </div>
+
+    <div class="rules-card">
+      <h3>NCAA Football Points</h3>
+      <table class="rules-table">
+        <thead><tr><th>Finish</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr><td>CFP Champion</td><td class="pts">45</td></tr>
+          <tr><td>CFP Runner-up</td><td class="pts">35</td></tr>
+          <tr><td>CFP Semi (loss)</td><td class="pts">30</td></tr>
+          <tr><td>CFP Quarterfinal (loss)</td><td class="pts">24</td></tr>
+          <tr><td>Based on A/P ranking otherwise</td><td class="pts">scaled</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>NCAA Basketball / March Madness</h3>
+      <table class="rules-table">
+        <thead><tr><th>Round Reached</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr><td>Champion</td><td class="pts">45</td></tr>
+          <tr><td>Runner-up</td><td class="pts">35</td></tr>
+          <tr><td>Final Four</td><td class="pts">30</td></tr>
+          <tr><td>Elite Eight</td><td class="pts">24</td></tr>
+          <tr><td>Sweet Sixteen</td><td class="pts">9</td></tr>
+          <tr><td>Round of 32</td><td class="pts">5</td></tr>
+          <tr><td>First Round exit</td><td class="pts">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>Tennis Event Points</h3>
+      <table class="rules-table">
+        <thead><tr><th>Result</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr><td>Winner</td><td class="pts">20</td></tr>
+          <tr><td>Runner-up</td><td class="pts">15</td></tr>
+          <tr><td>Semi-finalists</td><td class="pts">10</td></tr>
+          <tr><td>Quarter-finalists</td><td class="pts">5</td></tr>
+          <tr><td>Round of 16</td><td class="pts">3</td></tr>
+          <tr><td>Round of 32</td><td class="pts">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>PGA Golf Season Points (1–20 ranked)</h3>
+      <table class="rules-table">
+        <thead><tr><th>Rank</th><th>Pts</th><th>Rank</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td class="pts">20</td><td>11th</td><td class="pts">7</td></tr>
+          <tr><td>2nd</td><td class="pts">17</td><td>12th</td><td class="pts">6</td></tr>
+          <tr><td>3rd</td><td class="pts">15</td><td>13th</td><td class="pts">5</td></tr>
+          <tr><td>4th</td><td class="pts">14</td><td>14th</td><td class="pts">4</td></tr>
+          <tr><td>5th</td><td class="pts">13</td><td>15th–20th</td><td class="pts">2–3</td></tr>
+          <tr><td>6th</td><td class="pts">12</td><td colspan="2" style="color:var(--text-dim);font-size:10px">Tied = points split</td></tr>
+          <tr><td>7th–10th</td><td class="pts">8–11</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>Tennis Key Events & Weights</h3>
+      <table class="rules-table">
+        <thead><tr><th>Event</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Australian Open</td><td class="pts">×2.5</td></tr>
+          <tr><td>Indian Wells / Miami</td><td class="pts">×1</td></tr>
+          <tr><td>Monte Carlo / Madrid</td><td class="pts">×1</td></tr>
+          <tr><td>Italian Open</td><td class="pts">×1</td></tr>
+          <tr><td>French Open</td><td class="pts">×2.5</td></tr>
+          <tr><td>Wimbledon</td><td class="pts">×3</td></tr>
+          <tr><td>National Bank Open / Cincinnati</td><td class="pts">×1</td></tr>
+          <tr><td>U.S. Open</td><td class="pts">×2.5</td></tr>
+          <tr><td>Money Standings after U.S. Open</td><td class="pts">×2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>PGA Key Events & Weights</h3>
+      <table class="rules-table">
+        <thead><tr><th>Event</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Phoenix / Pebble Beach / Genesis</td><td class="pts">×1</td></tr>
+          <tr><td>Arnold Palmer / Players</td><td class="pts">×1</td></tr>
+          <tr><td>Masters</td><td class="pts">×2.5</td></tr>
+          <tr><td>PGA Championship</td><td class="pts">×1</td></tr>
+          <tr><td>U.S. Open</td><td class="pts">×2</td></tr>
+          <tr><td>The Open Championship</td><td class="pts">×2</td></tr>
+          <tr><td>FedEx Pre-Tour Standings</td><td class="pts">×1.5</td></tr>
+          <tr><td>FedEx Cup Final Standings</td><td class="pts">×2</td></tr>
+          <tr><td>Canadian Open</td><td class="pts">×0.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-card">
+      <h3>Prize Payouts</h3>
+      <table class="rules-table">
+        <thead><tr><th>Finish</th><th>Payout</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>🥇 1st Place</td><td class="pts">$1,936</td><td style="color:var(--text-dim)">55%</td></tr>
+          <tr><td>🥈 2nd Place</td><td class="pts">$1,056</td><td style="color:var(--text-dim)">30%</td></tr>
+          <tr><td>🥉 3rd Place</td><td class="pts">$528</td><td style="color:var(--text-dim)">15%</td></tr>
+          <tr><td>4th Place</td><td class="pts">$300</td><td style="color:var(--text-dim)">Money back</td></tr>
+          <tr><td>🍺 Last Place</td><td style="color:#f87171">Buys a Keg</td><td style="color:var(--text-dim)">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>MIGHTY MORONS FANTASY LEAGUE · Year 3 · 2025–2026 · A/P Commissioner: Cam Garvey</div>
+</footer>
+
+<script>
+// ══════════════════════════════════
+//  REAL DATA FROM SPREADSHEET
+// ══════════════════════════════════
+
+const TEAMS = [
+  {
+    id: 1, name: "The Minute Men", owners: "Cam Garvey + Davis Tolnai",
+    totalPts: 47, spent: 150, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Kansas City Chiefs",    price:20},
+      {sport:"NFL",   team:"San Francisco 49ers",   price:11},
+      {sport:"UCL",   team:"Newcastle United → Atletico Madrid", price:1},
+      {sport:"NCAAF", team:"Oregon",                price:3},
+      {sport:"NHL",   team:"Washington Capitals",   price:6},
+      {sport:"NHL",   team:"Utah Hockey Club",      price:6},
+      {sport:"NBA",   team:"Oklahoma City Thunder", price:28},
+      {sport:"NBA",   team:"Atlanta Hawks",         price:7},
+      {sport:"Tennis",team:"Jakub Mensik",          price:3},
+      {sport:"Tennis",team:"Karen Khachanov",       price:4},
+      {sport:"PGA",   team:"Xander Schauffele",     price:27},
+      {sport:"PGA",   team:"Max Homa",              price:1},
+      {sport:"Olympics",team:"Norway",              price:13},
+      {sport:"MLB",   team:"Milwaukee Brewers",     price:6},
+      {sport:"MLB",   team:"Minnesota Twins",       price:1},
+      {sport:"NCAAB", team:"Illinois",              price:7},
+      {sport:"NCAAB", team:"Tennessee",             price:1},
+      {sport:"WC",    team:"Italy (UEFA Path A)",   price:1},
+    ]
+  },
+  {
+    id: 2, name: "The 3 Wankers", owners: "Kevin Garvey + Blake + Zach",
+    totalPts: 40, spent: 150, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Denver Broncos",          price:10},
+      {sport:"NFL",   team:"Tampa Bay Buccaneers",    price:15},
+      {sport:"UCL",   team:"Manchester City",         price:5},
+      {sport:"NCAAF", team:"Clemson",                 price:5},
+      {sport:"NHL",   team:"Florida Panthers",        price:22},
+      {sport:"NHL",   team:"Montreal Canadiens",      price:9},
+      {sport:"NBA",   team:"Detroit Pistons",         price:15},
+      {sport:"NBA",   team:"Portland Trail Blazers",  price:1},
+      {sport:"Tennis",team:"Jack Draper",             price:13},
+      {sport:"Tennis",team:"Alex De Minaur",          price:10},
+      {sport:"PGA",   team:"Ludvig Åberg",            price:26},
+      {sport:"PGA",   team:"Russell Henley",          price:1},
+      {sport:"Olympics",team:"Sweden",                price:7},
+      {sport:"MLB",   team:"Pittsburgh Pirates",      price:3},
+      {sport:"MLB",   team:"Houston Astros",          price:15},
+      {sport:"NCAAB", team:"Iowa State",              price:8},
+      {sport:"NCAAB", team:"UCLA",                    price:1},
+      {sport:"WC",    team:"England",                 price:5},
+    ]
+  },
+  {
+    id: 3, name: "Where's the Turkey", owners: "Owen Sage + Nick Almeida",
+    totalPts: 18, spent: 146, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Philadelphia Eagles",    price:24},
+      {sport:"NFL",   team:"Las Vegas Raiders",      price:1},
+      {sport:"UCL",   team:"Barcelona",              price:6},
+      {sport:"NCAAF", team:"LSU",                    price:3},
+      {sport:"NHL",   team:"Toronto Maple Leafs",    price:20},
+      {sport:"NHL",   team:"Columbus Blue Jackets",  price:1},
+      {sport:"NBA",   team:"Memphis Grizzlies",      price:6},
+      {sport:"NBA",   team:"Milwaukee Bucks",        price:12},
+      {sport:"Tennis",team:"Jannik Sinner",          price:34},
+      {sport:"Tennis",team:"Flavio Cobolli",         price:1},
+      {sport:"PGA",   team:"Ben Griffin",            price:11},
+      {sport:"PGA",   team:"Sepp Straka",            price:9},
+      {sport:"Olympics",team:"Austria",              price:3},
+      {sport:"MLB",   team:"Cleveland Guardians",    price:3},
+      {sport:"MLB",   team:"San Francisco Giants",   price:4},
+      {sport:"NCAAB", team:"Purdue",                 price:7},
+      {sport:"NCAAB", team:"St. John's",             price:5},
+      {sport:"WC",    team:"Germany",                price:4},
+    ]
+  },
+  {
+    id: 4, name: "Maddie Scheid Fan Club", owners: "Matt Rukavina + Iain Dell",
+    totalPts: 51, spent: 150, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Baltimore Ravens",       price:24},
+      {sport:"NFL",   team:"New England Patriots",   price:3},
+      {sport:"UCL",   team:"Inter Milan",            price:2},
+      {sport:"NCAAF", team:"Ohio State",             price:9},
+      {sport:"NHL",   team:"Los Angeles Kings",      price:12},
+      {sport:"NHL",   team:"New York Rangers",       price:9},
+      {sport:"NBA",   team:"Philadelphia 76ers",     price:4},
+      {sport:"NBA",   team:"Cleveland Cavaliers",    price:19},
+      {sport:"Tennis",team:"Carlos Alcaraz",         price:33},
+      {sport:"Tennis",team:"Alexander Zverev",       price:21},
+      {sport:"PGA",   team:"Corey Conners",          price:1},
+      {sport:"PGA",   team:"Keegan Bradley",         price:1},
+      {sport:"Olympics",team:"Switzerland",          price:1},
+      {sport:"MLB",   team:"New York Yankees",       price:15},
+      {sport:"MLB",   team:"Tampa Bay Rays",         price:1},
+      {sport:"NCAAB", team:"Florida",                price:12},
+      {sport:"NCAAB", team:"Alabama",                price:4},
+      {sport:"WC",    team:"Germany",                price:4},
+    ]
+  },
+  {
+    id: 5, name: "Brustangs", owners: "Ryan Sheppard + Ethan Ritchie",
+    totalPts: 34, spent: 150, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Buffalo Bills",          price:27},
+      {sport:"NFL",   team:"Jacksonville Jaguars",   price:7},
+      {sport:"UCL",   team:"Real Madrid",            price:6},
+      {sport:"NCAAF", team:"Georgia",                price:6},
+      {sport:"NHL",   team:"Edmonton Oilers",        price:21},
+      {sport:"NHL",   team:"New Jersey Devils",      price:13},
+      {sport:"NBA",   team:"Minnesota Timberwolves", price:11},
+      {sport:"NBA",   team:"Boston Celtics",         price:9},
+      {sport:"Tennis",team:"Lorenzo Musetti",        price:13},
+      {sport:"Tennis",team:"Holger Rune",            price:11},
+      {sport:"PGA",   team:"Tommy Fleetwood",        price:4},
+      {sport:"PGA",   team:"Robert MacIntyre",       price:8},
+      {sport:"Olympics",team:"Canada",               price:7},
+      {sport:"MLB",   team:"Arizona Diamondbacks",   price:4},
+      {sport:"MLB",   team:"Atlanta Braves",         price:28},
+      {sport:"NCAAB", team:"Arizona",                price:13},
+      {sport:"NCAAB", team:"Texas Tech",             price:1},
+      {sport:"WC",    team:"Brazil",                 price:3},
+    ]
+  },
+  {
+    id: 6, name: "The Cunning Stunts", owners: "Jamie Langill + Ryan Brown",
+    totalPts: -3, spent: 149, budget: 150, txCost: 0,
+    roster: [
+      {sport:"NFL",   team:"Detroit Lions",          price:19},
+      {sport:"NFL",   team:"Arizona Cardinals",      price:3},
+      {sport:"UCL",   team:"Arsenal",                price:5},
+      {sport:"NCAAF", team:"Notre Dame",             price:5},
+      {sport:"NHL",   team:"Dallas Stars",           price:22},
+      {sport:"NHL",   team:"Detroit Red Wings",      price:1},
+      {sport:"NBA",   team:"Los Angeles Clippers",   price:7},
+      {sport:"NBA",   team:"San Antonio Spurs",      price:7},
+      {sport:"Tennis",team:"Taylor Fritz",           price:15},
+      {sport:"Tennis",team:"Casper Ruud",            price:9},
+      {sport:"PGA",   team:"Tommy Fleetwood",        price:17},
+      {sport:"PGA",   team:"J.J. Spaun",             price:7},
+      {sport:"Olympics",team:"USA",                  price:8},
+      {sport:"MLB",   team:"San Diego Padres",       price:10},
+      {sport:"MLB",   team:"Philadelphia Phillies",  price:16},
+      {sport:"NCAAB", team:"Virginia",               price:5},
+      {sport:"NCAAB", team:"Michigan State",         price:5},
+      {sport:"WC",    team:"Morocco",                price:1},
+    ]
+  },
+  {
+    id: 7, name: "Big Ol' Women of San Antonio", owners: "Ryan Jeffrey + Jackson Roode",
+    totalPts: 52, spent: 147, budget: 150, txCost: 0,
+    roster: [
+      {sport:"NFL",   team:"Dallas Cowboys",         price:4},
+      {sport:"NFL",   team:"Atlanta Falcons",        price:4},
+      {sport:"UCL",   team:"Borussia Dortmund",      price:1},
+      {sport:"NCAAF", team:"Alabama",                price:4},
+      {sport:"NHL",   team:"Dallas Stars",           price:22},
+      {sport:"NHL",   team:"New York Islanders",     price:1},
+      {sport:"NBA",   team:"New York Knicks",        price:19},
+      {sport:"NBA",   team:"Toronto Raptors",        price:1},
+      {sport:"Tennis",team:"Ben Shelton",            price:13},
+      {sport:"Tennis",team:"A. Davidovich Fokina",   price:1},
+      {sport:"PGA",   team:"Patrick Cantlay",        price:3},
+      {sport:"PGA",   team:"Sam Burns",              price:3},
+      {sport:"Olympics",team:"China",                price:1},
+      {sport:"MLB",   team:"New York Mets",          price:20},
+      {sport:"MLB",   team:"Kansas City Royals",     price:4},
+      {sport:"NCAAB", team:"Duke",                   price:17},
+      {sport:"NCAAB", team:"BYU",                    price:1},
+      {sport:"WC",    team:"Argentina",              price:3},
+    ]
+  },
+  {
+    id: 8, name: "Cleish Boyz", owners: "Ty Mcleish + Bubba Mcleish",
+    totalPts: 49, spent: 150, budget: 150, txCost: 60,
+    roster: [
+      {sport:"NFL",   team:"Los Angeles Rams",       price:11},
+      {sport:"NFL",   team:"Minnesota Vikings",      price:8},
+      {sport:"UCL",   team:"Napoli",                 price:1},
+      {sport:"NCAAF", team:"Ole Miss",               price:1},
+      {sport:"NHL",   team:"Carolina Hurricanes",    price:20},
+      {sport:"NHL",   team:"Ottawa Senators",        price:5},
+      {sport:"NBA",   team:"Orlando Magic",          price:13},
+      {sport:"NBA",   team:"Miami Heat",             price:1},
+      {sport:"Tennis",team:"Tommy Paul",             price:8},
+      {sport:"Tennis",team:"Andrey Rublev",          price:10},
+      {sport:"PGA",   team:"Victor Hovland",         price:14},
+      {sport:"PGA",   team:"Tom Kim",                price:1},
+      {sport:"Olympics",team:"France",               price:1},
+      {sport:"MLB",   team:"Chicago Cubs",           price:10},
+      {sport:"MLB",   team:"Atlanta Braves",         price:15},
+      {sport:"NCAAB", team:"UConn",                  price:7},
+      {sport:"NCAAB", team:"Gonzaga",                price:6},
+      {sport:"WC",    team:"Spain",                  price:6},
+    ]
+  },
+  {
+    id: 9, name: "Latin Sluggs", owners: "Paul Jeffrey + Gabi Jeffrey",
+    totalPts: 14, spent: 150, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Cincinnati Bengals",     price:16},
+      {sport:"NFL",   team:"Washington Commanders",  price:14},
+      {sport:"UCL",   team:"Liverpool",              price:9},
+      {sport:"NCAAF", team:"Michigan",               price:1},
+      {sport:"NHL",   team:"Winnipeg Jets",          price:14},
+      {sport:"NHL",   team:"Nashville Predators",    price:2},
+      {sport:"NBA",   team:"Houston Rockets",        price:18},
+      {sport:"NBA",   team:"Milwaukee Bucks",        price:12},
+      {sport:"Tennis",team:"Daniil Medvedev",        price:8},
+      {sport:"Tennis",team:"Stefanos Tsitsipas",     price:1},
+      {sport:"PGA",   team:"Maverick McNealy",       price:1},
+      {sport:"PGA",   team:"Justin Rose",            price:1},
+      {sport:"Olympics",team:"Japan",                price:1},
+      {sport:"MLB",   team:"Los Angeles Dodgers",    price:36},
+      {sport:"MLB",   team:"Baltimore Orioles",      price:9},
+      {sport:"NCAAB", team:"Illinois",               price:7},
+      {sport:"NCAAB", team:"Michigan State",         price:5},
+      {sport:"WC",    team:"Argentina",              price:4},
+    ]
+  },
+  {
+    id: 10, name: "Hungary Donks", owners: "Hayden Zweig + Cam Tolnai",
+    totalPts: 46, spent: 150, budget: 150, txCost: 90,
+    roster: [
+      {sport:"NFL",   team:"Los Angeles Chargers",      price:11},
+      {sport:"NFL",   team:"Pittsburgh Steelers",       price:2},
+      {sport:"UCL",   team:"Bayern Munich",             price:6},
+      {sport:"NCAAF", team:"Miami",                     price:16},
+      {sport:"NHL",   team:"Pittsburgh Penguins",       price:1},
+      {sport:"NHL",   team:"Edmonton Oilers",           price:20},
+      {sport:"NBA",   team:"Minnesota Timberwolves",    price:11},
+      {sport:"NBA",   team:"Los Angeles Lakers",        price:10},
+      {sport:"Tennis",team:"Felix Auger-Aliassime",     price:1},
+      {sport:"Tennis",team:"Joao Fonseca",              price:2},
+      {sport:"PGA",   team:"Scottie Scheffler",         price:32},
+      {sport:"PGA",   team:"Justin Thomas",             price:9},
+      {sport:"Olympics",team:"Germany",                 price:12},
+      {sport:"MLB",   team:"Detroit Tigers",            price:14},
+      {sport:"MLB",   team:"Boston Red Sox",            price:16},
+      {sport:"NCAAB", team:"Michigan",                  price:12},
+      {sport:"NCAAB", team:"Wisconsin",                 price:1},
+      {sport:"WC",    team:"France",                    price:3},
+    ]
+  },
+  {
+    id: 11, name: "Couple Guys at Band Camp", owners: "Liam Mahoney + Bo Mahoney",
+    totalPts: 79, spent: 150, budget: 150, txCost: 120,
+    roster: [
+      {sport:"NFL",   team:"Green Bay Packers",      price:12},
+      {sport:"NFL",   team:"Seattle Seahawks",       price:4},
+      {sport:"UCL",   team:"Chelsea",                price:2},
+      {sport:"NCAAF", team:"Indiana",                price:20},
+      {sport:"NHL",   team:"Tampa Bay Lightning",    price:13},
+      {sport:"NHL",   team:"Seattle Kraken",         price:1},
+      {sport:"NBA",   team:"Denver Nuggets",         price:17},
+      {sport:"NBA",   team:"Chicago Bulls",          price:1},
+      {sport:"Tennis",team:"Arthur Fils",            price:3},
+      {sport:"Tennis",team:"Learner Tien",           price:1},
+      {sport:"PGA",   team:"Rory McIlroy",           price:21},
+      {sport:"PGA",   team:"Collin Morikawa",        price:11},
+      {sport:"Olympics",team:"Netherlands",          price:7},
+      {sport:"MLB",   team:"Seattle Mariners",       price:24},
+      {sport:"MLB",   team:"Toronto Blue Jays",      price:28},
+      {sport:"NCAAB", team:"Arkansas",               price:4},
+      {sport:"NCAAB", team:"Nebraska",               price:3},
+      {sport:"WC",    team:"Netherlands",            price:7},
+    ]
+  },
+  {
+    id: 12, name: "Grint Gremlins", owners: "Jacob MacDonald + Marco Sorrenti",
+    totalPts: 24, spent: 151, budget: 150, txCost: 30,
+    roster: [
+      {sport:"NFL",   team:"Houston Texans",         price:13},
+      {sport:"NFL",   team:"Indianapolis Colts",     price:1},
+      {sport:"UCL",   team:"Paris Saint-Germain",    price:9},
+      {sport:"NCAAF", team:"Texas",                  price:8},
+      {sport:"NHL",   team:"Vegas Golden Knights",   price:22},
+      {sport:"NHL",   team:"Vancouver Canucks",      price:1},
+      {sport:"NBA",   team:"Oklahoma City Thunder",  price:28},
+      {sport:"NBA",   team:"Phoenix Suns",           price:1},
+      {sport:"Tennis",team:"Novak Djokovic",         price:11},
+      {sport:"Tennis",team:"Matteo Berrettini",      price:1},
+      {sport:"PGA",   team:"Shane Lowry",            price:5},
+      {sport:"PGA",   team:"Patrick Cantlay",        price:4},
+      {sport:"Olympics",team:"Italy",                price:4},
+      {sport:"MLB",   team:"New York Yankees",       price:15},
+      {sport:"MLB",   team:"Cincinnati Reds",        price:5},
+      {sport:"NCAAB", team:"Duke",                   price:17},
+      {sport:"NCAAB", team:"Vanderbilt",             price:4},
+      {sport:"WC",    team:"Portugal",               price:3},
+    ]
+  },
+];
+
+const TRANSACTIONS = [
+  {n:1, team:"Where's the Turkey", league:"NFL", added:"Las Vegas Raiders", dropped:"Chicago Bears", date:"Sep 18, 2025", cost:30},
+  {n:2, team:"Hungary Donks", league:"NCAA Football", added:"Miami", dropped:"ASU", date:"Oct 4, 2025", cost:30},
+  {n:3, team:"Couple Guys at Band Camp", league:"NCAA Football", added:"Indiana", dropped:"Penn St", date:"Oct 11, 2025", cost:30},
+  {n:4, team:"Hungary Donks", league:"Tennis", added:"Felix Auger-Aliassime", dropped:"Frances Tiafoe", date:"Nov 1, 2025", cost:30},
+  {n:5, team:"The Minute Men", league:"UCL", added:"Newcastle", dropped:"Athletico Madrid", date:"Nov 15, 2025", cost:30},
+  {n:6, team:"Latin Sluggs", league:"NHL", added:"Anaheim Ducks", dropped:"Nashville Predators", date:"Nov 30, 2025", cost:30},
+  {n:7, team:"Cleish Boyz", league:"NHL", added:"Buffalo Sabres", dropped:"Ottawa Senators", date:"Jan 21, 2026", cost:30},
+  {n:8, team:"Hungary Donks", league:"NHL", added:"Pittsburgh Penguins", dropped:"Vancouver Canucks", date:"Jan 21, 2026", cost:30},
+  {n:9, team:"Brustangs", league:"NHL", added:"San Jose Sharks", dropped:"Winnipeg Jets", date:"Jan 27, 2026", cost:30},
+  {n:10, team:"Couple Guys at Band Camp", league:"NHL", added:"Seattle Kraken", dropped:"St. Louis Blues", date:"Jan 30, 2026", cost:30},
+  {n:11, team:"Maddie Scheid Fan Club", league:"NHL", added:"Ottawa Senators", dropped:"New York Rangers", date:"Feb 3, 2026", cost:30},
+  {n:12, team:"Couple Guys at Band Camp", league:"NBA", added:"Charlotte Hornets", dropped:"Chicago Bulls", date:"Feb 27, 2026", cost:30},
+  {n:13, team:"Grint Gremlins", league:"PGA", added:"Jacob Bridgeman", dropped:"Harris English", date:"Feb 27, 2026", cost:30},
+  {n:14, team:"Couple Guys at Band Camp", league:"Tennis", added:"Learner Tien", dropped:"Alexi Popyrin", date:"Mar 2, 2026", cost:30},
+];
+
+const MEMBERS = [
+  {n:1, team:"The Minute Men", m1:"Cam Garvey", m2:"Davis Tolnai", entry:300, tx:30},
+  {n:2, team:"The 3 Wankers", m1:"Kevin Garvey", m2:"Blake + Zach", entry:300, tx:30},
+  {n:3, team:"Where's the Turkey", m1:"Owen Sage", m2:"Nick Almeida", entry:300, tx:30},
+  {n:4, team:"Maddie Scheid Fan Club", m1:"Matt Rukavina", m2:"Iain Dell", entry:300, tx:30},
+  {n:5, team:"Brustangs", m1:"Ryan Sheppard", m2:"Ethan Ritchie", entry:300, tx:30},
+  {n:6, team:"The Cunning Stunts", m1:"Jamie Langill", m2:"Ryan Brown", entry:300, tx:0},
+  {n:7, team:"Big Ol' Women of SA", m1:"Ryan Jeffrey", m2:"Jackson Roode", entry:300, tx:0},
+  {n:8, team:"Cleish Boyz", m1:"Ty Mcleish", m2:"Bubba Mcleish", entry:300, tx:60},
+  {n:9, team:"Latin Sluggs", m1:"Paul Jeffrey", m2:"Gabi Jeffrey", entry:300, tx:30},
+  {n:10, team:"Hungary Donks", m1:"Hayden Zweig", m2:"Cam Tolnai", entry:300, tx:90},
+  {n:11, team:"Couple Guys at Band Camp", m1:"Liam Mahoney", m2:"Bo Mahoney", entry:300, tx:120},
+  {n:12, team:"Grint Gremlins", m1:"Jacob MacDonald", m2:"Marco Sorrenti", entry:300, tx:30},
+];
+
+// Sorted by points
+const SORTED = [...TEAMS].sort((a,b) => b.totalPts - a.totalPts);
+
+// All draft picks for auction history
+const ALL_PICKS = TEAMS.flatMap(t =>
+  t.roster.map(r => ({owner:t.name, sport:r.sport, team:r.team, price:r.price}))
+).sort((a,b) => b.price - a.price);
+
+// ── HELPERS ──
+function sportTag(sport) {
+  const map = {
+    'NFL':'nfl','NBA':'nba','MLB':'mlb','NHL':'nhl',
+    'NCAAF':'ncaaf','NCAAB':'ncaab','PGA':'pga',
+    'Tennis':'tennis','UCL':'ucl','WC':'wc','Olympics':'olympics'
+  };
+  const cls = map[sport] || 'nfl';
+  const labels = {'UCL':'UCL','NCAAF':'CFB','NCAAB':'NCAAB','WC':'World Cup'};
+  return `<span class="sport-tag sport-${cls}">${labels[sport]||sport}</span>`;
+}
+
+// ── RENDER ROSTERS ──
+function renderRosters() {
+  const medals = ['🏆','🥈','🥉'];
+  document.getElementById('roster-grid').innerHTML = SORTED.map((t,i) => {
+    const remaining = t.budget - t.spent;
+    const medal = i < 3 ? medals[i] + ' ' : '';
+    return `<div class="team-card">
+      <div class="team-card-header">
+        <div>
+          <div class="team-name">${medal}${t.name}</div>
+          <div class="team-owners">${t.owners}</div>
+        </div>
+        <div class="team-pts">
+          <div class="pts-val">${t.totalPts}</div>
+          <div class="pts-lbl">Pts · Rank #${i+1}</div>
+        </div>
+      </div>
+      <div class="team-card-body">
+        ${t.roster.map(r=>`
+          <div class="roster-row">
+            <div style="display:flex;align-items:center;flex:1;min-width:0">
+              ${sportTag(r.sport)}
+              <span class="roster-team" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.team}</span>
+            </div>
+            <span class="roster-price">$${r.price}</span>
+          </div>`).join('')}
+      </div>
+      <div class="team-card-footer">
+        <div class="budget-item">Budget: <span>$${t.budget}</span></div>
+        <div class="budget-item">Spent: <span>$${t.spent}</span></div>
+        <div class="budget-item">Left: <span style="color:${remaining>=0?'var(--gold)':'#f87171'}">$${remaining}</span></div>
+        ${t.txCost>0?`<div class="budget-item">Tx Fees: <span style="color:#f87171">$${t.txCost}</span></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER STANDINGS ──
+function renderStandings() {
+  document.getElementById('standings-body').innerHTML = SORTED.map((t,i)=>{
+    const rank = i+1;
+    const rkCls = rank<=3?`rk-${rank}`:'rk';
+    const remaining = t.budget - t.spent;
+    return `<tr>
+      <td><span class="${rkCls} rk">${rank<=3?['🏆','🥈','🥉'][i]:rank}</span></td>
+      <td style="font-weight:600">${t.name}</td>
+      <td style="color:var(--text-dim);font-size:12px">${t.owners}</td>
+      <td><span class="pts-cell">${t.totalPts}</span></td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px">$${t.spent}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;color:${remaining>=0?'var(--gold)':'#f87171'}">$${remaining}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── RENDER POINTS BREAKDOWN ──
+function renderBreakdown() {
+  const sports = ['NFL','UCL','NCAAF','NHL','NBA','Tennis','PGA','Olympics','MLB','NCAAB','WC'];
+  document.getElementById('breakdown-grid').innerHTML = sports.map(sport=>{
+    const picks = TEAMS.flatMap(t=>
+      t.roster.filter(r=>r.sport===sport).map(r=>({owner:t.name,team:r.team,price:r.price}))
+    ).sort((a,b)=>b.price-a.price);
+    return `<div class="sport-card">
+      <div class="sport-card-header">
+        ${sportTag(sport)}
+        <div>
+          <div class="sport-card-name">${sport==='UCL'?'Champions League':sport==='WC'?'World Cup':sport==='NCAAF'?'NCAA Football':sport==='NCAAB'?'NCAA Basketball':sport}</div>
+          <div class="sport-card-count">${picks.length} picks total</div>
+        </div>
+      </div>
+      <div class="sport-card-body">
+        ${picks.map(p=>`
+          <div class="breakdown-row">
+            <div>
+              <div class="breakdown-team">${p.team}</div>
+              <div class="breakdown-owner">${p.owner}</div>
+            </div>
+            <span class="breakdown-pts">$${p.price}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER DRAFT ──
+let currentSport = 'All';
+function renderDraft() {
+  const sports = ['All','NFL','UCL','NCAAF','NHL','NBA','Tennis','PGA','Olympics','MLB','NCAAB','WC'];
+  document.getElementById('draft-tabs').innerHTML = sports.map(s=>
+    `<div class="tab${s==='All'?' active':''}" onclick="filterDraft('${s}',this)">${s==='WC'?'World Cup':s==='UCL'?'UCL':s}</div>`
+  ).join('');
+  renderDraftTable('All');
+}
+function renderDraftTable(sport) {
+  const picks = sport==='All' ? ALL_PICKS : ALL_PICKS.filter(p=>p.sport===sport);
+  document.getElementById('draft-body').innerHTML = picks.map((p,i)=>`
+    <tr>
+      <td style="color:var(--text-dim);font-family:'DM Mono',monospace;font-size:11px">${String(i+1).padStart(2,'0')}</td>
+      <td style="font-weight:500">${p.team}</td>
+      <td>${sportTag(p.sport)}</td>
+      <td style="color:var(--text-mid);font-size:12px">${p.owner}</td>
+      <td><span class="price-tag">$${p.price}</span></td>
+    </tr>`).join('');
+}
+function filterDraft(sport, el) {
+  document.querySelectorAll('#draft-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderDraftTable(sport);
+}
+
+// ── RENDER TRANSACTIONS ──
+function renderTransactions() {
+  document.getElementById('tx-body').innerHTML = TRANSACTIONS.map(tx=>`
+    <tr>
+      <td style="color:var(--text-dim);font-family:'DM Mono',monospace;font-size:11px">${String(tx.n).padStart(2,'0')}</td>
+      <td style="font-weight:500;font-size:12.5px">${tx.team}</td>
+      <td>${sportTag(tx.league==='NCAA Football'?'NCAAF':tx.league==='Tennis'?'Tennis':tx.league)}</td>
+      <td><span class="added">▲ ADDED</span> <span style="font-size:12px">${tx.added}</span></td>
+      <td><span class="dropped">▼ DROPPED</span> <span style="font-size:12px">${tx.dropped}</span></td>
+      <td style="color:var(--text-dim);font-size:11px;font-family:'DM Mono',monospace">${tx.date}</td>
+      <td><span class="price-tag">$${tx.cost}</span></td>
+    </tr>`).join('');
+}
+
+// ── RENDER FINANCES ──
+function renderFinances() {
+  document.getElementById('finance-body').innerHTML = MEMBERS.map(m=>`
+    <tr>
+      <td style="color:var(--text-dim);font-family:'DM Mono',monospace;font-size:12px">${m.n}</td>
+      <td style="font-weight:500">${m.team}</td>
+      <td style="color:var(--text-mid);font-size:12px">${m.m1}</td>
+      <td style="color:var(--text-mid);font-size:12px">${m.m2}</td>
+      <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">$${m.entry}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;color:${m.tx>0?'#f87171':'var(--text-dim)'}">$${m.tx}</td>
+    </tr>`).join('');
+}
+
+// ── PAGE NAV ──
+function showPage(page, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+// ── UPLOAD ──
+function handleUpload(input) {
+  if(!input.files[0]) return;
+  alert(`📊 "${input.files[0].name}" received!\n\nIn a hosted version, this would auto-parse your spreadsheet and update all data. For now, send the updated file to your developer to refresh the data.`);
+}
+
+// ── INIT ──
+renderRosters();
+renderStandings();
+renderBreakdown();
+renderDraft();
+renderTransactions();
+renderFinances();
+</script>
+</body>
+</html>
